@@ -1,3 +1,8 @@
+const db = supabase.createClient(
+  https://defpxggsofgxrnilnrvd.supabase.co
+  sb_publishable_r7-PhbA-ukkp8DXCukWxgg_qoMOSx4e
+);
+
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 $("#year").textContent=new Date().getFullYear();
