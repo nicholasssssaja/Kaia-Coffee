@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f4eee4">
   <meta name="description" content="Established in 2021, KAIA Coffee brews quality coffee with locally sourced Indonesian beans and collaborates with food stalls in Medan.">
   <title>KAIA Coffee — More espresso, Less depresso</title>
+  <link rel="icon" href="assets/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -83,6 +84,16 @@
         <div class="section-kicker"><span>02</span><span>TAKE A LOOK</span></div>
         <div class="heading-row"><h2 data-en="Something good<br><em>is brewing.</em>" data-id="Ada yang enak<br><em>sedang diracik.</em>">Something good<br><em>is brewing.</em></h2><p data-en="Find your next favourite. Browse our menu and let your cravings decide." data-id="Temukan favorit berikutnya. Lihat menu kami dan pilih yang paling kamu inginkan.">Find your next favourite. Browse our menu and let your cravings decide.</p></div>
       </div>
+      <div id="catalog" hidden>
+        <div class="catalog-filters">
+          <input id="menu-search" type="search" autocomplete="off" aria-label="Search menu" placeholder="Search menu">
+          <select id="menu-category" aria-label="Category"></select>
+        </div>
+        <p class="catalog-status" role="status"></p>
+        <div class="catalog-results"></div>
+      </div>
+      <details class="menu-photos" open>
+        <summary data-en="View printed menu" data-id="Lihat foto menu">View printed menu</summary>
       <div class="menu-gallery">
         <button class="menu-card menu-card-large" data-image="assets/menu-1.webp" aria-label="Open menu page one">
           <img src="assets/menu-1.webp" alt="KAIA Coffee menu — page one" onerror="this.style.display='none';this.classList.add('image-missing')">
@@ -93,6 +104,7 @@
           <span class="menu-card-label">MENU / 02 <b>↗</b></span>
         </button>
       </div>
+      </details>
       <div class="menu-bottom"><p data-en="Good things are just a message away." data-id="Hal-hal baik tinggal sejauh satu pesan.">Good things are just a message away.</p><a class="button button-outline magnetic" target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=6281265147219&text&type=phone_number&app_absent=0&wame_ctl=1" data-en="Order via WhatsApp ↗" data-id="Pesan via WhatsApp ↗">Order via WhatsApp ↗</a></div>
     </section>
 
@@ -155,10 +167,10 @@
     <section class="visit-section section-pad" id="visit">
       <div class="visit-location-panel reveal">
       <div class="visit-details">
-        <div class="detail-block"><span class="detail-label" data-en="FIND US" data-id="ALAMAT">FIND US</span><p>Citraland Gama City<br>R6 No. 77, Medan</p><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/T3ybXa2qWhctjuzF6">Open in Google Maps ↗</a></div>
-        <div class="detail-block"><span class="detail-label" data-en="OPEN DAILY" data-id="JAM OPERASIONAL">OPEN DAILY</span><p>07:00 — 22:00 WIB</p><span class="detail-muted" data-en="Monday to Sunday" data-id="Senin sampai Minggu">Monday to Sunday</span></div>
-        <div class="detail-block"><span class="detail-label" data-en="SAY HELLO" data-id="HUBUNGI KAMI">SAY HELLO</span><p>+62 812-6514-7219</p><a target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=6281265147219&text&type=phone_number&app_absent=0&wame_ctl=1">WhatsApp ↗</a></div>
-        <div class="detail-block"><span class="detail-label">FOLLOW ALONG</span><p>@kaiacoffee.mdn</p><a target="_blank" rel="noopener" href="https://www.instagram.com/kaiacoffee.mdn/">Instagram ↗</a></div>
+        <div class="detail-block"><span class="detail-label" data-en="FIND US" data-id="ALAMAT">FIND US</span><p id="cafe-address">Citraland Gama City<br>R6 No. 77, Medan</p><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/T3ybXa2qWhctjuzF6">Open in Google Maps ↗</a></div>
+        <div class="detail-block"><span class="detail-label" data-en="OPEN DAILY" data-id="JAM OPERASIONAL">OPEN DAILY</span><p id="cafe-hours">07:00 — 22:00 WIB</p><span class="detail-muted" data-en="Monday to Sunday" data-id="Senin sampai Minggu">Monday to Sunday</span></div>
+        <div class="detail-block"><span class="detail-label" data-en="SAY HELLO" data-id="HUBUNGI KAMI">SAY HELLO</span><p id="cafe-phone">+62 812-6514-7219</p><a target="_blank" rel="noopener" href="https://api.whatsapp.com/send/?phone=6281265147219&text&type=phone_number&app_absent=0&wame_ctl=1">WhatsApp ↗</a></div>
+        <div class="detail-block"><span class="detail-label">FOLLOW ALONG</span><p id="cafe-instagram">@kaiacoffee.mdn</p><a target="_blank" rel="noopener" href="https://www.instagram.com/kaiacoffee.mdn/">Instagram ↗</a></div>
       </div>
       <div class="visit-map">
         <div class="map-heading">
@@ -210,7 +222,7 @@
     <button class="lightbox-close" aria-label="Close menu image">×</button>
     <img src="" alt="Enlarged KAIA Coffee menu">
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
+  <script src="catalog.js"></script>
 </body>
 </html>

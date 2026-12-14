@@ -1,0 +1,5 @@
+supabase/.temp/
+.env*
+dist/
+.playwright-cli/
+output/playwright/

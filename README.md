@@ -1,51 +1,45 @@
-# KAIA Coffee Website
+# KAIA Coffee
 
-A responsive bilingual company-profile website for KAIA Coffee.
+Bilingual coffee shop website for Medan. The website reads the latest menu and contact details from Supabase on page load. Customers order directly through WhatsApp or Grab. This site does not process payments or store customer orders.
 
-## Run locally
-1. Extract the ZIP file.
-2. Keep `index.html`, `styles.css`, `script.js`, and the `assets` folder together.
-3. Open `index.html` in a modern browser.
+- [Website](https://kaia-coffee.vercel.app)
+- [Supabase Table Editor](https://supabase.com/dashboard/project/defpxggsofgxrnilnrvd/editor)
+- [Vercel](https://vercel.com/nicholas-zen/kaia-coffee)
 
-For the smoothest local development experience, you can also run a simple local server from this folder:
-- Python: `python -m http.server 8000`
-- Then open `http://localhost:8000`
+## Mengelola konten
 
-## Included
-- English-first / Indonesian language toggle
-- Responsive mobile navigation
-- Original KAIA logo, drink, interior, exterior-night, and laptop-moment photos
-- Menu image slots are ready; original menu photos have not yet been supplied
-- WhatsApp order link, Instagram link, and Google Maps link
-- Scroll reveal, hover states, cursor glow, subtle tilt and magnetic button interactions
-- Menu image lightbox
-- Welcome popup with close button, outside-click, CTA, and Escape dismissal
-- Rounded visual elements, darkened coffee hero image, and laptop-photo background banner
-- Reduced-motion accessibility support
+Gunakan Table Editor di proyek **Kaia Coffee Project** milik Nicholas Zen Org. Setelah menyimpan perubahan, muat ulang situs untuk melihat hasilnya. Tidak perlu melakukan deploy ulang.
 
-## Business information used
-- Address: Citraland Gama City R6 No. 77, Medan
-- Hours: Every day, 07:00–22:00 WIB
-- Seating: Indoor air-conditioned and outdoor
-- WhatsApp: +62 812-6514-7219
-- Instagram: @kaiacoffee.mdn
-- Tagline: “More espresso, Less depresso”
-- Started as Glory Coffee in 2021; rebranded to KAIA Coffee in 2025.
+| Tabel | Cara memperbarui |
+| --- | --- |
+| `menu_items` | Atur nama, kategori, urutan (`position`), deskripsi dan harga dalam rupiah penuh. Contoh `17000` untuk Rp17.000. Kosongkan `large_price_idr` jika hanya ada satu ukuran. |
+| `menu_categories` | Gunakan ID tetap, nama Inggris dan Indonesia, serta nomor urut. Kategori kosong tidak terlihat. |
+| `cafe_profile` | Edit satu baris yang ada untuk alamat, jam buka harian WIB, WhatsApp dengan kode negara, nama Instagram tanpa @, tautan pendek Maps dan Grab. |
 
-## Important
-This is a front-end company profile. Orders are directed to WhatsApp; there is no built-in cart, checkout, account system, payment gateway, or admin dashboard.
+Produk dan kategori baru disimpan sebagai draf. Aktifkan `published` pada **keduanya** untuk menampilkan produk. Nonaktifkan `available` untuk menandai produk habis tanpa menghapusnya. Hanya simpan informasi publik di ketiga tabel ini.
 
+Harga awal disalin dari dua foto menu di folder `assets` dalam satuan ribuan rupiah. Rasa yang memiliki harga sama dipisah, dan tambahan float dicatat sebagai entri tersendiri. Pudding Set mengikuti tulisan “Kosu Glory” pada foto.
 
-Latest design update: transparent KAIA drink cutout in the hero and fixed Grab + WhatsApp order buttons.
+Foto cetak dan kontak cadangan bersifat statis. Jika harga berubah, perbarui juga `assets/menu-1.webp` dan `assets/menu-2.webp` atau matikan `show_menu_photos` agar foto lama tidak ditampilkan saat katalog aktif. Saat API tidak terjangkau, pengunjung tetap bisa membuka foto dan kontak dari HTML. Perbarui salinan cadangan di repositori bila ada perubahan permanen.
 
+## Development
 
-## Instagram gallery
-- Six gallery images supplied by the owner.
-- Each tile links to the official KAIA Coffee Instagram profile.
-- One draggable Google Maps embed appears in the location section; address, hours, WhatsApp and directions text remain visible.
+Use Node.js 20.6+ and Python 3. Create a local `.env` containing the project URL and publishable key from Supabase.
 
+```dotenv
+SUPABASE_URL=https://defpxggsofgxrnilnrvd.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+```
 
-## Final contact refinement
-- Removed the large 'Your next coffee stop' promotional block from the location section.
-- Added a circular floating Instagram shortcut using a local Instagram app-style icon.
-- The location details and single scrollable Google Map remain in the unified full-width panel.
+```sh
+node --env-file=.env build.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open http://127.0.0.1:8000 and rebuild after source edits. Opening the source HTML directly shows the static fallback. Vercel uses the same two environment variables, runs `node build.mjs` and serves only `dist`. Both values are public browser configuration. Never use a service role or secret key.
+
+## Database
+
+The migrations in `supabase/migrations` are already applied on the linked project. For a new database, apply them in timestamp order. The first migration includes the initial menu. Do not replay the seed on an existing database.
+
+The browser calls `GET /rest/v1/rpc/kaia_catalog` with the publishable key in the `apikey` header. The function runs with caller privileges. Anonymous and authenticated clients have read-only access subject to row level security. Run `supabase/tests/catalog.sql` in SQL Editor to check read access, draft filtering and a price update. The test rolls back its changes.
